@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sI --max-time 10 https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js)",
+      "Bash(curl -s --max-time 10 \"https://api.cdnjs.com/libraries/Chart.js?fields=version,versions\")"
+    ]
+  }
+}

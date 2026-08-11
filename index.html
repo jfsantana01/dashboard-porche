@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche Sales Intelligence — Executive Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scanline-overlay" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="34" height="34">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="3" fill="currentColor"/>
+        <path d="M20 3 L20 12 M20 28 L20 37 M3 20 L12 20 M28 20 L37 20" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Porsche Sales Intelligence</h1>
+      <p>Executive Sales Dashboard</p>
+    </div>
+  </div>
+
+  <div class="topbar__status">
+    <div class="status-chip" id="periodChip">
+      <span class="status-chip__label">Período</span>
+      <span class="status-chip__value" id="periodValue">Todos os registros</span>
+    </div>
+    <div class="status-chip status-chip--live">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="status-chip__label">Base carregada</span>
+      <span class="status-chip__value" id="updatedValue">—</span>
+    </div>
+    <button class="btn btn--ghost" id="clearFiltersBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0-1 14a1 1 0 01-1 1H7a1 1 0 01-1-1L5 6"/></svg>
+      Limpar filtros
+    </button>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <!-- FILTERS -->
+  <section class="filters-bar" aria-label="Filtros dinâmicos">
+    <div class="filters-bar__scroll" id="filtersScroll"></div>
+    <div class="filters-bar__meta">
+      <span id="activeFilterCount" class="filter-count">0 filtros ativos</span>
+      <span class="filter-divider">•</span>
+      <span id="visibleRecordsCount">100 de 100 registros</span>
+    </div>
+  </section>
+
+  <!-- KPI ROW -->
+  <section class="kpi-grid" id="kpiGrid" aria-label="Indicadores executivos">
+    <!-- populated by JS -->
+  </section>
+
+  <!-- MAIN GRID -->
+  <div class="grid-main">
+
+    <!-- EVOLUTION -->
+    <section class="panel panel--evolution" aria-labelledby="evolutionTitle">
+      <div class="panel__head">
+        <div>
+          <span class="panel__eyebrow">Série temporal</span>
+          <h2 id="evolutionTitle">Evolução das Vendas</h2>
+        </div>
+        <div class="segmented" id="evolutionToggle">
+          <button class="segmented__btn is-active" data-metric="revenue">Faturamento</button>
+          <button class="segmented__btn" data-metric="units">Veículos</button>
+          <button class="segmented__btn" data-metric="ticket">Ticket Médio</button>
+        </div>
+      </div>
+      <div class="panel__body">
+        <canvas id="evolutionChart" height="230"></canvas>
+      </div>
+    </section>
+
+    <!-- REGIONS -->
+    <section class="panel panel--regions" aria-labelledby="regionsTitle">
+      <div class="panel__head">
+        <div>
+          <span class="panel__eyebrow">Geografia comercial</span>
+          <h2 id="regionsTitle">Vendas por Região</h2>
+        </div>
+      </div>
+      <div class="panel__body panel__body--split">
+        <canvas id="regionChart" height="240"></canvas>
+        <div class="rank-list" id="regionRankList"></div>
+      </div>
+    </section>
+
+    <!-- MODELS -->
+    <section class="panel panel--models" aria-labelledby="modelsTitle">
+      <div class="panel__head">
+        <div>
+          <span class="panel__eyebrow">Portfólio de produtos</span>
+          <h2 id="modelsTitle">Vendas por Modelo — Top 5</h2>
+        </div>
+      </div>
+      <div class="panel__body">
+        <div class="model-bars" id="modelBars"></div>
+      </div>
+    </section>
+
+    <!-- SALESPEOPLE -->
+    <section class="panel panel--sales" aria-labelledby="salesTitle">
+      <div class="panel__head">
+        <div>
+          <span class="panel__eyebrow">Performance comercial</span>
+          <h2 id="salesTitle">Ranking de Vendedores</h2>
+        </div>
+        <div class="segmented" id="rankToggle">
+          <button class="segmented__btn is-active" data-sort="revenue">Faturamento</button>
+          <button class="segmented__btn" data-sort="units">Vendas</button>
+          <button class="segmented__btn" data-sort="ticket">Ticket Médio</button>
+        </div>
+      </div>
+      <div class="panel__body">
+        <ol class="podium-list" id="podiumList"></ol>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="panel panel--insights" aria-labelledby="insightsTitle">
+      <div class="panel__head">
+        <div>
+          <span class="panel__eyebrow">Leitura automática dos dados</span>
+          <h2 id="insightsTitle">Executive Insights</h2>
+        </div>
+      </div>
+      <div class="panel__body">
+        <div class="insights-grid" id="insightsGrid"></div>
+      </div>
+    </section>
+
+    <!-- OPPORTUNITIES -->
+    <section class="panel panel--opportunities" aria-labelledby="oppTitle">
+      <div class="panel__head">
+        <div>
+          <span class="panel__eyebrow">Pontos de atenção</span>
+          <h2 id="oppTitle">Análise de Oportunidades</h2>
+        </div>
+      </div>
+      <div class="panel__body">
+        <div class="opp-list" id="oppList"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- DETAIL TABLE -->
+  <section class="panel panel--table" aria-labelledby="tableTitle">
+    <div class="panel__head">
+      <div>
+        <span class="panel__eyebrow">Registros individuais</span>
+        <h2 id="tableTitle">Detalhamento de Vendas</h2>
+      </div>
+      <div class="table-controls">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="tableSearch" placeholder="Buscar cliente, modelo, cidade, vendedor…">
+        </div>
+      </div>
+    </div>
+    <div class="panel__body panel__body--table">
+      <div class="table-scroll">
+        <table id="detailTable">
+          <thead>
+            <tr id="tableHeadRow"></tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="tablePageInfo"></span>
+        <div class="table-pager">
+          <button id="prevPage" class="btn btn--ghost btn--sm">Anterior</button>
+          <button id="nextPage" class="btn btn--ghost btn--sm">Próxima</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="dash-footer">
+    <span>Porsche Sales Intelligence · Fonte: base.csv · Processado localmente no navegador</span>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
