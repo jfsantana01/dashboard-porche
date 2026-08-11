@@ -452,7 +452,9 @@ td.num{ text-align:right; font-family: var(--font-mono); }
   .kpi-grid{ grid-template-columns: repeat(2, 1fr); }
   .kpi-card--hero{ grid-column: 1 / -1; }
   .grid-main{ grid-template-columns: 1fr; }
-  .panel--regions{ grid-row: auto; }
+  .panel--evolution, .panel--regions, .panel--models, .panel--sales, .panel--insights, .panel--opportunities{
+    grid-column: 1 / -1; grid-row: auto;
+  }
   .panel__body--split{ grid-template-columns: 1fr; }
 }
 @media (max-width: 720px){
