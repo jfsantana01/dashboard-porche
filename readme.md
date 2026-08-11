@@ -1,5 +1,7 @@
 # Porsche Sales Intelligence — Executive Dashboard
 
+Para visualizar clique aqui: https://jfsantana01.github.io/dashboard-porche/
+
 Projeto do curso **AI Reports com Excel**, de **Felipe Aguiar**.
 
 Dashboard executivo de vendas de veículos Porsche, construído em HTML/CSS/JS puro a partir dos dados de `base.csv`, com identidade visual inspirada na marca (fundo escuro, vermelho Porsche como destaque, tipografia moderna, glassmorphism moderado).
