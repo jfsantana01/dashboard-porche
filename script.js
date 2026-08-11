@@ -131,6 +131,7 @@ const fmtUSD = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits:0, ma
 const fmtUSD2 = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 const fmtInt = n => n.toLocaleString('en-US');
 const fmtPct = n => (n>0?'+':'') + n.toFixed(1) + '%';
+const fmtDateBR = iso => { const [y,m,d] = iso.split('-'); return `${d}/${m}/${y}`; };
 
 function titleCaseName(str){
   return str.replace(/-/g,' ').split(' ').filter(Boolean).map(w => w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');
@@ -951,7 +952,7 @@ function updatePeriodChip(rows){
   const dated = rows.filter(r=>r.hasDate).map(r=>r.date).sort();
   const el = document.getElementById('periodValue');
   if(dated.length === 0){ el.textContent = 'Sem datas válidas no recorte'; return; }
-  const first = dated[0], last = dated[dated.length-1];
+  const first = fmtDateBR(dated[0]), last = fmtDateBR(dated[dated.length-1]);
   el.textContent = countActiveFilters() === 0 ? `${first} — ${last} (completo)` : `${first} — ${last} (filtrado)`;
 }
 
