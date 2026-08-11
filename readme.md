@@ -55,7 +55,7 @@ O prompt do curso (reproduzido abaixo) pedia, entre outras coisas, mapa do Brasi
 
 ---
 
-## Prompt original do curso
+## Prompt
 
 ```
 Crie um **dashboard executivo de vendas de veículos Porsche**, utilizando como fonte de dados exclusivamente o arquivo **`base.csv`**.
